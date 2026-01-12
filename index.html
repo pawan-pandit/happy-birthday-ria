@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Ria ✨</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fff1eb, #ffe5d9);
+      color: #2b2b2b;
+      text-align: center;
+      scroll-behavior: smooth;
+    }
+    .container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.4rem;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-weight: 300;
+      margin-bottom: 50px;
+      letter-spacing: 1px;
+    }
+    .card {
+      background: #ffffffeb;
+      backdrop-filter: blur(10px);
+      border-radius: 28px;
+      padding: 55px 50px;
+      max-width: 760px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.12);
+    }
+    .message {
+      font-size: 1.12rem;
+      line-height: 2;
+      letter-spacing: 0.2px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeIn 1.8s ease forwards;
+    }
+    .delay-1 { animation-delay: 0.2s; }
+    .delay-2 { animation-delay: 0.4s; }
+    .delay-3 { animation-delay: 0.6s; }
+    .delay-4 { animation-delay: 0.8s; }
+    }
+    @keyframes fadeIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn {
+      display: inline-block;
+      margin: 25px 12px 0;
+      padding: 13px 36px;
+      background: #f2a1a1;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 40px;
+      font-weight: 500;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.18);
+    }
+    .hidden { display: none; }
+    footer {
+      margin-top: 60px;
+      font-size: 0.9rem;
+      opacity: 0.75;
+    }
+    .divider {
+      width: 90px;
+      height: 2px;
+      background: #f2a1a1;
+      margin: 40px auto;
+      border-radius: 2px;
+    }
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      to { transform: translateY(110vh) rotate(360deg); }
+    }
+    .scroll-end {
+      height: 120vh;
+      background: linear-gradient(to bottom, rgba(255,255,255,0), #fff1eb);
+    }
+  </style>
+</head>
+<body>
+  <audio id="bgm" loop volume="0.5">
+    <source src="https://cdn.pixabay.com/download/audio/2023/03/28/audio_0b7a3a2c6e.mp3" type="audio/mpeg">
+  </audio>  <div class="container">
+    <h1>Happy Birthday, Ria</h1>
+    <h2>A letter from a dumb to the best</h2><div class="card">
+  <p class="message delay-1" id="step1">
+    Some people enter our lives softly,<br>
+    yet leave a mark that never fades.
+    <br><br>
+    This is a small letter — unfold it slowly.
+  </p>
+
+  <p class="message hidden delay-2" id="step2">
+    Ria, you are the best friend I have ever had.
+    Your presence carries comfort, calm, and sincerity.
+    <br><br>
+    And somewhere between conversations and laughter,
+    you also made the best food every single time.
+  </p>
+
+  <p class="message hidden delay-3" id="step3">
+    <strong>Why you matter</strong>
+    <div class="divider"></div>
+    You matter to me because you never left my side
+    when things were at their worst.
+    <br><br>
+    I hold you in the highest possible regard
+    for the way you stood by me in my toughest times
+    and the way you handle everything with such elegance.
+    <br><br>
+    I truly adore the soul you are.
+  </p>
+
+  <p class="message hidden delay-4" id="step4">
+    This last part stays locked —
+    until you choose to open it.
+  </p>
+
+  <p class="message hidden delay-4" id="finalMessage">
+    Happy birthday to the woman who embodies grace
+    and elegance in everything she does.
+    <br><br>
+    May your day be as radiant and lovely as you are.
+    <br><br>
+    ~ div
+  </p>
+
+  <div id="buttons">
+    <div class="btn" id="nextBtn" onclick="nextStep()">Press gently ✨</div>
+    <div class="btn hidden" id="unlockBtn" onclick="unlockFinal()">Unlock the final note 🔐</div>
+  </div>
+</div>
+
+<footer>
+  Crafted like a letter — meant to be felt, not rushed
+</footer>
+
+  </div>  <div class="scroll-end" onmouseenter="fadeMusic()"></div>  <script>
+    let step = 1;
+    const bgm = document.getElementById('bgm');
+
+    function nextStep() {
+      if (step === 1) bgm.play().catch(() => {});
+      document.getElementById(`step${step}`).classList.add('hidden');
+      step++;
+      const next = document.getElementById(`step${step}`);
+      if (next) {
+        next.classList.remove('hidden');
+        next.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      if (step === 4) {
+        document.getElementById('nextBtn').classList.add('hidden');
+        document.getElementById('unlockBtn').classList.remove('hidden');
+      }
+    }
+
+    function unlockFinal() {
+      document.getElementById('step4').classList.add('hidden');
+      document.getElementById('unlockBtn').classList.add('hidden');
+      fadeMusic();
+      setTimeout(() => {
+        const final = document.getElementById('finalMessage');
+        final.classList.remove('hidden');
+        final.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        launchConfetti();
+      }, 1000);
+    }
+
+    function fadeMusic() {
+      const fade = setInterval(() => {
+        if (bgm.volume > 0.15) {
+          bgm.volume -= 0.02;
+        } else {
+          clearInterval(fade);
+        }
+      }, 200);
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        confetti.style.left = Math.random() * 100 + 'vw';
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 80%, 75%)`;
+        confetti.style.animationDuration = 2 + Math.random() * 3 + 's';
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 5000);
+      }
+    }
+  </script></body>
+</html>
